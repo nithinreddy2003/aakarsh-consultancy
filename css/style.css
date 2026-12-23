@@ -1091,6 +1091,13 @@ input[type="file"].form-control {
 .contact-dl dd {
   margin: 0;
   color: var(--ink);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.contact-dl a {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 /* 10 ---------------------------------------------------------------- footer */
@@ -1099,24 +1106,41 @@ input[type="file"].form-control {
   padding: 1rem 0 0;
 }
 
-.site-foot .row {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
-
 .site-foot .col-lg-4,
 .site-foot .col-6,
 .site-foot .col-lg-2 {
-  flex: 1 1 auto;
-  min-width: auto;
+  min-width: 0;
 }
 
-.site-foot .container > .row:first-child {
-  display: flex;
-  flex-direction: row;
-  gap: 1.5rem;
+.site-foot a,
+.site-foot address,
+.site-foot p {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Preserve the 5-column single-row footer layout on desktop; allow Bootstrap's
+   responsive .row.g-4 grid to wrap naturally on tablets and mobile devices. */
+@media (min-width: 992px) {
+  .site-foot .row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .site-foot .col-lg-4,
+  .site-foot .col-6,
+  .site-foot .col-lg-2 {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .site-foot .container > .row:first-child {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+  }
 }
 
 .foot-logo {
@@ -2053,6 +2077,8 @@ input[type="file"].form-control {
   
   .timeline-box {
     flex: none;
+    min-width: 0;
+    width: 100%;
   }
   
   .timeline-connector-h {
